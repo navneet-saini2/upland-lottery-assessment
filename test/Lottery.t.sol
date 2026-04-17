@@ -20,7 +20,7 @@ contract LotteryTest is Test {
         vm.prank(player);
         lottery.placeBet{value: 0.01 ether}();
 
-        (address betPlayer, uint256 amount, , ) = lottery.bets(0);
+        (address betPlayer, uint256 amount,,) = lottery.bets(0);
 
         assertEq(betPlayer, player);
         assertEq(amount, 0.01 ether);

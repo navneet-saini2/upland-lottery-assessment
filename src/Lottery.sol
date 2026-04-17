@@ -18,12 +18,7 @@ contract Lottery {
     function placeBet() external payable {
         require(msg.value >= MIN_BET, "Not enough ETH");
 
-        bets[betCount] = Bet({
-            player: msg.sender,
-            amount: msg.value,
-            blockNumber: block.number,
-            claimed: false
-        });
+        bets[betCount] = Bet({player: msg.sender, amount: msg.value, blockNumber: block.number, claimed: false});
 
         betCount++;
     }
@@ -47,7 +42,7 @@ contract Lottery {
             uint256 reward = bet.amount * 2;
             bet.claimed = true;
 
-            (bool success, ) = bet.player.call{value: reward}("");
+            (bool success,) = bet.player.call{value: reward}("");
             require(success, "Transfer failed");
         } else {
             bet.claimed = true;
